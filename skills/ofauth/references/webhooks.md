@@ -156,12 +156,11 @@ Server side:
 GET https://api.ofauth.com/v3/realtime/events?linkedAccountId=<linked account id>
 Accept: text/event-stream
 Authorization: Bearer <access_token>
-Last-Event-ID: <last id, when resuming>
 ```
 
-- The stream starts with `retry: 3000` and an `id:` line with no event (keep it as your last event id). Each event has `id` (its `order`), `event` (its type), and `data` (event JSON). `: heartbeat` arrives every 15 seconds.
-- Resume with `Last-Event-ID` (or the `lastEventId` query parameter). OFAuth replays the last 15 minutes, up to 1,000 events; otherwise it sends `event: resync`: refetch state, keep listening. Delivery is at least once; skip handled `eventId`s.
-- `event: closed` with `data: {"reason": ...}`: `unavailable` (reconnect with `Last-Event-ID` after a short delay; same if the stream ends without `closed`), `reauth` (refresh the token and reconnect once; stop on `401` or `403`), `replaced` (do not reconnect).
+- The stream starts with `retry: 3000`. Each event has `event` (its type) and `data` (event JSON). `: heartbeat` arrives every 15 seconds.
+- Streams do not replay missed events. After a disconnect, reconnect and fetch current data from the API. Use webhooks for events you must not miss. Delivery is at least once; skip handled `eventId`s.
+- `event: closed` with `data: {"reason": ...}`: `unavailable` (reconnect after a short delay; same if the stream ends without `closed`), `reauth` (refresh the token and reconnect once; stop on `401` or `403`), `replaced` (do not reconnect).
 - Up to 10 streams per linked account and authorization. When all 10 are server streams, a new one gets `429 stream_limit`.
 - Errors before the stream starts: `400` malformed, `401` authentication missing or denied, `406` bad `Accept`, `429 stream_limit`, `503 realtime_unavailable` (retry later).
 - Stream envelope: `eventId`, `type`, `schemaVersion`, `order`, `receivedAt`, `environment`, `integrationId`, `linkedAccountId`, `test`, `data`. It differs from the webhook envelope (`receivedAt` instead of `occurredAt`). Lifecycle events never arrive on the stream.
