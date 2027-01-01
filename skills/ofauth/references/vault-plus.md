@@ -42,7 +42,7 @@ Response: `{ "linked_account_id": "conn_example123", "vault_plus": { "enabled": 
 
 - `PATCH` accepts `vault_plus.enabled`, `vault_plus.overrides`, or both; send only what changes. Set an override field to `null` to fall back to the integration setting, or `"overrides": null` to clear all overrides. Supported override fields are listed at https://docs.ofauth.com/v3/api-reference/linked-accounts/update-linked-account-settings; do not guess others.
 - Needs `vault:write` on the account, else `403 missing_scope`.
-- Test accounts need a paid Developer plan, else `403 subscription_required`.
+- Designated Test accounts share 100 MB of Vault+ storage during a Developer trial and 500 MB on a paid Developer plan.
 - Sandbox accounts always have Vault+ on; `PATCH` there returns `409 linked_account_settings_fixed`. Skip the call in Sandbox.
 - A concurrent change returns `409 linked_account_settings_conflict` with `recovery.action` `retry`.
 

@@ -80,7 +80,7 @@ Sample data cannot prove the app handles real account states; use Test for that.
 
 ## Test
 
-Real OnlyFans accounts the integration owner designates in the dashboard. Sign in as an organization member and approve the designated account. A fixed daily number of Access operations; when used up, `429 quota_exhausted` with `Retry-After` until the UTC reset.
+Real OnlyFans accounts the integration owner designates in the dashboard. Test remains available when the Developer trial converts to a paid plan. Sign in as an organization member and approve the designated account. A fixed daily number of Access operations; when used up, `429 quota_exhausted` with `Retry-After` until the UTC reset.
 
 Link each test account once and rely on refresh; do not put real-account authorization in automated tests. Use Sandbox in CI.
 
